@@ -45,7 +45,14 @@
     </div>
 
     <div class="card">
-        <h2 class="card-title">📅 Últimos Partidos</h2>
+        <h2 class="card-title">📅 Próximos partidos</h2>
+        <p class="card-subtitle">Partidos programados, ordenados por fecha y hora.</p>
+
+        @include('partials.tabla-proximos-partidos')
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">🕒 Últimos Partidos</h2>
 
         @include('partials.tabla-ultimos-partidos')
     </div>

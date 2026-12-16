@@ -1,0 +1,33 @@
+﻿<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th class="text-right">Local</th>
+                <th class="text-center">vs</th>
+                <th>Visitante</th>
+                <th>Lugar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($proximosPartidos as $partido)
+                <tr>
+                    <td>
+                        <strong>{{ $partido->fecha->format('d/m/Y') }}</strong><br>
+                        <span class="text-muted">{{ $partido->hora_corta }} hrs</span>
+                    </td>
+                    <td class="text-right">{{ $partido->equipoLocal->nombre }}</td>
+                    <td class="text-center text-muted">vs</td>
+                    <td>{{ $partido->equipoVisitante->nombre }}</td>
+                    <td>{{ $partido->lugar }}</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        No hay partidos programados próximos.
+                    </td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
