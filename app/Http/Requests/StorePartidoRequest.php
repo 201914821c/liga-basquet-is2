@@ -27,6 +27,7 @@ class StorePartidoRequest extends FormRequest
             'fecha' => ['required', 'date'],
             'hora' => ['required', 'date_format:H:i'],
             'lugar' => ['required', 'string', 'max:150'],
+            'observaciones' => ['nullable', 'string', 'max:1000'],
         ];
     }
 
@@ -41,6 +42,7 @@ class StorePartidoRequest extends FormRequest
             'fecha' => 'fecha',
             'hora' => 'hora',
             'lugar' => 'lugar',
+            'observaciones' => 'observaciones',
         ];
     }
 }
