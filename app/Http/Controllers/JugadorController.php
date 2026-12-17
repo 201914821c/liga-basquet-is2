@@ -32,6 +32,13 @@ class JugadorController extends Controller
         ]);
     }
 
+    public function show(Jugador $jugador): View
+    {
+        $jugador->load('equipo');
+
+        return view('jugadores.show', compact('jugador'));
+    }
+
     public function create(Request $request): View|RedirectResponse
     {
         $equipos = Equipo::orderBy('nombre')->get();
