@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Equipo;
+use App\Models\Partido;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -81,5 +82,54 @@ class EquipoTest extends TestCase
             ->assertRedirect(route('equipos.index'));
 
         $this->assertDatabaseMissing('equipos', ['id' => $equipo->id]);
+    }
+
+    public function test_admin_can_view_team_profile_with_stats(): void
+    {
+        $admin = User::factory()->create(['rol' => 'admin']);
+        $local = Equipo::create(['nombre' => 'Halcones Dorados', 'ciudad' => 'Cusco', 'entrenador' => 'Coach A']);
+        $visitante = Equipo::create(['nombre' => 'Toros Salvajes', 'ciudad' => 'Lima', 'entrenador' => 'Coach B']);
+
+        Partido::create([
+            'equipo_local_id' => $local->id,
+            'equipo_visitante_id' => $visitante->id,
+            'fecha' => '2026-11-05',
+            'hora' => '18:00',
+            'lugar' => 'Coliseo',
+            'puntos_local' => 80,
+            'puntos_visitante' => 70,
+            'estado' => 'finalizado',
+        ]);
+        Partido::create([
+            'equipo_local_id' => $visitante->id,
+            'equipo_visitante_id' => $local->id,
+            'fecha' => '2026-11-06',
+            'hora' => '18:00',
+            'lugar' => 'Coliseo',
+            'puntos_local' => 60,
+            'puntos_visitante' => 55,
+            'estado' => 'finalizado',
+        ]);
+        Partido::create([
+            'equipo_local_id' => $local->id,
+            'equipo_visitante_id' => $visitante->id,
+            'fecha' => '2026-12-01',
+            'hora' => '18:00',
+            'lugar' => 'Coliseo',
+            'estado' => 'programado',
+        ]);
+
+        $response = $this->actingAs($admin)->get(route('equipos.show', $local));
+
+        $response->assertOk();
+        $response->assertSee('Halcones Dorados');
+        $response->assertSee('Cusco');
+        $response->assertSee('PJ');
+        $response->assertSee('PG');
+        $response->assertSee('PP');
+        $response->assertSee('PF');
+        $response->assertSee('PC');
+        $response->assertSee('DIF');
+        $response->assertSee('Historial de partidos');
     }
 }
