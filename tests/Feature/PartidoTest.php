@@ -104,4 +104,69 @@ class PartidoTest extends TestCase
             ])
             ->assertSessionHasErrors('puntos_local');
     }
+
+    public function test_partidos_can_be_filtered_by_team_and_date_range(): void
+    {
+        [$local, $visitante] = $this->equipos();
+        $tercero = Equipo::create(['nombre' => 'Celtas del Sur', 'ciudad' => 'Metropolis']);
+
+        Partido::create([
+            'equipo_local_id' => $local->id,
+            'equipo_visitante_id' => $visitante->id,
+            'fecha' => '2026-11-10',
+            'hora' => '18:00',
+            'lugar' => 'Coliseo Central',
+            'estado' => 'programado',
+        ]);
+
+        Partido::create([
+            'equipo_local_id' => $visitante->id,
+            'equipo_visitante_id' => $tercero->id,
+            'fecha' => '2026-11-10',
+            'hora' => '20:00',
+            'lugar' => 'Polideportivo Norte',
+            'estado' => 'programado',
+        ]);
+
+        Partido::create([
+            'equipo_local_id' => $local->id,
+            'equipo_visitante_id' => $tercero->id,
+            'fecha' => '2026-10-01',
+            'hora' => '15:00',
+            'lugar' => 'Gimnasio Viejo',
+            'estado' => 'finalizado',
+        ]);
+
+        $response = $this->actingAs(User::factory()->create())
+            ->get(route('partidos.index', [
+                'equipo_id' => $local->id,
+                'fecha_desde' => '2026-11-01',
+                'fecha_hasta' => '2026-11-30',
+            ]));
+
+        $response->assertOk();
+        $response->assertSee('Coliseo Central');
+        $response->assertDontSee('Polideportivo Norte');
+        $response->assertDontSee('Gimnasio Viejo');
+    }
+
+    public function test_partido_filters_can_be_cleared(): void
+    {
+        [$local, $visitante] = $this->equipos();
+
+        Partido::create([
+            'equipo_local_id' => $local->id,
+            'equipo_visitante_id' => $visitante->id,
+            'fecha' => '2026-11-10',
+            'hora' => '18:00',
+            'lugar' => 'Coliseo Central',
+            'estado' => 'programado',
+        ]);
+
+        $response = $this->actingAs(User::factory()->create())->get(route('partidos.index'));
+
+        $response->assertOk();
+        $response->assertSee('Limpiar');
+        $response->assertSee('Coliseo Central');
+    }
 }

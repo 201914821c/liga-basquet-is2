@@ -45,6 +45,12 @@
     </div>
 
     <div class="card">
+        <h2 class="card-title">🏀 Próximos Partidos</h2>
+
+        @include('partials.tabla-proximos-partidos')
+    </div>
+
+    <div class="card">
         <h2 class="card-title">📅 Últimos Partidos</h2>
 
         @include('partials.tabla-ultimos-partidos')
