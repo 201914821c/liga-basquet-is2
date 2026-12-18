@@ -30,7 +30,7 @@
 | 10 | Sin verificar | No se tuvo acceso al tablero/Trello para revisar títulos, descripciones, mockups y criterios de aceptación. |
 | 11 | Parcial / sin verificar | El backlog documenta prioridades y estimaciones de 1–2 puntos, pero no se verificó el orden de las tarjetas en el tablero. |
 | 12 | Sin verificar | No se tuvo acceso al tablero para mover tarjetas a `Done`. |
-| 13 | Parcial | Se clonó el remoto y el `main` inicial estaba limpio. La comprobación final de `git fetch --all` y `git status` debe repetirse después de terminar y publicar los cambios aprobados. |
+| 13 | Hecho (clon de trabajo) | Se ejecutó `git fetch --prune origin` para actualizar las referencias remotas y se confirmó `git status` limpio después de publicar esta rama documental. |
 | 14 | Pendiente | Aún no se generó el ZIP. Debe incluir `.git` si la entrega exige conservar historial y ramas. |
 | 15 | Pendiente | La carga depende del medio de entrega de la práctica y debe realizarla una sola persona del equipo. |
 
