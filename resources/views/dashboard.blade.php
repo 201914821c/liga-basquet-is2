@@ -13,27 +13,27 @@
     <div class="stats-grid">
         <div class="stat-card">
             <span class="label">Partidos totales</span>
-            <span class="value">{{ ['total_partidos'] }}</span>
+            <span class="value">{{ $stats['total_partidos'] }}</span>
         </div>
         <div class="stat-card">
             <span class="label">Finalizados</span>
-            <span class="value">{{ ['finalizados'] }}</span>
+            <span class="value">{{ $stats['finalizados'] }}</span>
         </div>
         <div class="stat-card">
             <span class="label">Programados</span>
-            <span class="value">{{ ['programados'] }}</span>
+            <span class="value">{{ $stats['programados'] }}</span>
         </div>
         <div class="stat-card">
             <span class="label">Equipos</span>
-            <span class="value">{{ ['total_equipos'] }}</span>
+            <span class="value">{{ $stats['total_equipos'] }}</span>
         </div>
         <div class="stat-card">
             <span class="label">Jugadores</span>
-            <span class="value">{{ ['total_jugadores'] }}</span>
+            <span class="value">{{ $stats['total_jugadores'] }}</span>
         </div>
         <div class="stat-card">
             <span class="label">Promedio de puntos</span>
-            <span class="value">{{ number_format(['promedio_puntos'], 1) }}</span>
+            <span class="value">{{ number_format($stats['promedio_puntos'], 1) }}</span>
         </div>
     </div>
 

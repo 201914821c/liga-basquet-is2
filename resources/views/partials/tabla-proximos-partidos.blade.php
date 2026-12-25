@@ -11,19 +11,19 @@
             </tr>
         </thead>
         <tbody>
-            @forelse ( as )
+            @forelse ($proximosPartidos as $partido)
                 <tr>
                     <td>
-                        <strong>{{ ->fecha->format('d/m/Y') }}</strong><br>
-                        <span class="text-muted">{{ ->hora_corta }} hrs</span>
+                        <strong>{{ $partido->fecha->format('d/m/Y') }}</strong><br>
+                        <span class="text-muted">{{ $partido->hora_corta }} hrs</span>
                     </td>
-                    <td class="text-right">{{ ->equipoLocal->nombre }}</td>
+                    <td class="text-right">{{ $partido->equipoLocal->nombre }}</td>
                     <td class="text-center text-muted">vs</td>
-                    <td>{{ ->equipoVisitante->nombre }}</td>
-                    <td>{{ ->lugar }}</td>
+                    <td>{{ $partido->equipoVisitante->nombre }}</td>
+                    <td>{{ $partido->lugar }}</td>
                     <td>
-                        <span class="badge badge-{{ ->estado }}">
-                            {{ ->estado_etiqueta }}
+                        <span class="badge badge-{{ $partido->estado }}">
+                            {{ $partido->estado_etiqueta }}
                         </span>
                     </td>
                 </tr>

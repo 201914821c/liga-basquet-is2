@@ -19,7 +19,7 @@ class ProximosPartidosTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Próximos Partidos')
+            ->assertSee('Próximos partidos')
             ->assertSee('No hay próximos partidos programados.');
     }
 

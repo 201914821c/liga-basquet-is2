@@ -64,6 +64,6 @@ class DashboardTest extends TestCase
         $response = $this->actingAs($user)->get('/dashboard');
 
         $response->assertOk();
-        $response->assertSee('No hay partidos programados');
+        $response->assertSee('No hay próximos partidos programados');
     }
 }
