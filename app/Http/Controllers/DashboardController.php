@@ -19,6 +19,13 @@ class DashboardController extends Controller
                 ->orderByDesc('hora')
                 ->limit(5)
                 ->get(),
+            'proximosPartidos' => Partido::query()
+                ->with(['equipoLocal', 'equipoVisitante'])
+                ->where('estado', 'programado')
+                ->orderBy('fecha')
+                ->orderBy('hora')
+                ->limit(5)
+                ->get(),
         ]);
     }
 }
