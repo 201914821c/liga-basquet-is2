@@ -27,7 +27,7 @@ class JugadorTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->post('/jugadores', [
                 'equipo_id' => $equipo->id,
-                'nombre' => 'Javier Pérez',
+                'nombre' => 'Javier Perez',
                 'numero' => 23,
                 'posicion' => 'Escolta',
                 'edad' => 24,
@@ -37,7 +37,7 @@ class JugadorTest extends TestCase
 
         $this->assertDatabaseHas('jugadores', [
             'equipo_id' => $equipo->id,
-            'nombre' => 'Javier Pérez',
+            'nombre' => 'Javier Perez',
             'numero' => 23,
         ]);
     }
@@ -48,7 +48,7 @@ class JugadorTest extends TestCase
 
         Jugador::create([
             'equipo_id' => $equipo->id,
-            'nombre' => 'Javier Pérez',
+            'nombre' => 'Javier Perez',
             'numero' => 23,
             'posicion' => 'Escolta',
         ]);
@@ -70,7 +70,7 @@ class JugadorTest extends TestCase
 
         Jugador::create([
             'equipo_id' => $equipoA->id,
-            'nombre' => 'Javier Pérez',
+            'nombre' => 'Javier Perez',
             'numero' => 23,
             'posicion' => 'Escolta',
         ]);
@@ -95,7 +95,7 @@ class JugadorTest extends TestCase
         $equipoA = $this->equipo('Halcones Dorados');
         $equipoB = $this->equipo('Toros Salvajes');
 
-        Jugador::create(['equipo_id' => $equipoA->id, 'nombre' => 'Javier Pérez', 'numero' => 23, 'posicion' => 'Escolta']);
+        Jugador::create(['equipo_id' => $equipoA->id, 'nombre' => 'Javier Perez', 'numero' => 23, 'posicion' => 'Escolta']);
         Jugador::create(['equipo_id' => $equipoB->id, 'nombre' => 'Luis Morales', 'numero' => 10, 'posicion' => 'Alero']);
 
         $response = $this->actingAs(User::factory()->create())
@@ -103,6 +103,28 @@ class JugadorTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Luis Morales');
-        $response->assertDontSee('Javier Pérez');
+        $response->assertDontSee('Javier Perez');
+    }
+
+    public function test_admin_can_view_player_profile(): void
+    {
+        $equipo = Equipo::create(['nombre' => 'Halcones Dorados', 'ciudad' => 'Cusco']);
+        $jugador = Jugador::create([
+            'equipo_id' => $equipo->id,
+            'nombre' => 'Luis Rojas',
+            'numero' => 10,
+            'posicion' => 'Base',
+            'edad' => 22,
+            'altura' => 1.85,
+        ]);
+
+        $response = $this->actingAs(User::factory()->create(['rol' => 'admin']))
+            ->get(route('jugadores.show', $jugador));
+
+        $response->assertOk();
+        $response->assertSee('Luis Rojas');
+        $response->assertSee('#10');
+        $response->assertSee('Base');
+        $response->assertSee('Halcones Dorados');
     }
 }
