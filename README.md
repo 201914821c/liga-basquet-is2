@@ -241,9 +241,9 @@ public/css/style.css        Diseño (naranja / oscuro)
 | GET/POST | `/register` | Registro |
 | POST | `/logout` | Cerrar sesión |
 | GET | `/dashboard` | Estadísticas y tabla |
-| resource | `/equipos` | CRUD de equipos |
-| resource | `/jugadores` | CRUD de jugadores (filtro `?equipo_id=`) |
-| resource | `/partidos` | Listado, alta y baja (filtro `?estado=`) |
+| resource | `/equipos` | CRUD de equipos y ficha `/equipos/{equipo}` |
+| resource | `/jugadores` | CRUD de jugadores, ficha `/jugadores/{jugador}` (filtro `?equipo_id=`) |
+| resource | `/partidos` | Listado, alta y baja (filtros `?estado=`, `?equipo_id=`, `?fecha_desde=`, `?fecha_hasta=`) |
 | GET/PATCH | `/partidos/{partido}/marcador` | Ver y cargar resultado |
 
 ---
@@ -254,9 +254,10 @@ public/css/style.css        Diseño (naranja / oscuro)
 php artisan test
 ```
 
-Resultado actual: **29 pruebas, 104 aserciones**. Cubren autenticación, autorización por
-roles, CRUD de equipos y jugadores, reglas del marcador, cálculo de posiciones y la
-generación de la vista previa estática.
+Resultado actual: **38 pruebas, 152 aserciones**. Cubren autenticación, autorización por
+roles, CRUD de equipos y jugadores, fichas de equipo/jugador, filtros y observaciones de
+partidos, próximos partidos, reglas del marcador, cálculo de posiciones y la generación
+de la vista previa estática.
 
 ---
 
