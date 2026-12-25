@@ -92,6 +92,52 @@ class StandingsService
     }
 
     /**
+     * @return array<string, int>
+     */
+    public function estadisticasEquipo(int $equipoId): array
+    {
+        $fila = [
+            'pj' => 0,
+            'pg' => 0,
+            'pp' => 0,
+            'pf' => 0,
+            'pc' => 0,
+            'dif' => 0,
+            'puntos' => 0,
+        ];
+
+        $partidos = Partido::query()
+            ->finalizados()
+            ->where(function ($query) use ($equipoId) {
+                $query->where('equipo_local_id', $equipoId)
+                    ->orWhere('equipo_visitante_id', $equipoId);
+            })
+            ->get(['equipo_local_id', 'equipo_visitante_id', 'puntos_local', 'puntos_visitante']);
+
+        foreach ($partidos as $partido) {
+            $esLocal = $partido->equipo_local_id === $equipoId;
+            $pf = $esLocal ? $partido->puntos_local : $partido->puntos_visitante;
+            $pc = $esLocal ? $partido->puntos_visitante : $partido->puntos_local;
+
+            $fila['pj']++;
+            $fila['pf'] += $pf;
+            $fila['pc'] += $pc;
+
+            if ($pf > $pc) {
+                $fila['pg']++;
+                $fila['puntos'] += 2;
+            } else {
+                $fila['pp']++;
+                $fila['puntos'] += 1;
+            }
+        }
+
+        $fila['dif'] = $fila['pf'] - $fila['pc'];
+
+        return $fila;
+    }
+
+    /**
      * @return array<string, int|float>
      */
     public function estadisticas(): array
