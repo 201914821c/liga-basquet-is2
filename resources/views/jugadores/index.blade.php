@@ -49,7 +49,7 @@
                     @forelse ($jugadores as $jugador)
                         <tr>
                             <td class="text-center"><strong>#{{ $jugador->numero }}</strong></td>
-                            <td>{{ $jugador->nombre }}</td>
+                            <td><a href="{{ route('jugadores.show', $jugador) }}">{{ $jugador->nombre }}</a></td>
                             <td>{{ $jugador->equipo->nombre }}</td>
                             <td>{{ $jugador->posicion }}</td>
                             <td class="text-center">{{ $jugador->edad ?? '—' }}</td>

@@ -23,6 +23,7 @@ class UpdateMarcadorRequest extends FormRequest
             'puntos_local' => ['required', 'integer', 'min:0', 'max:999'],
             'puntos_visitante' => ['required', 'integer', 'min:0', 'max:999'],
             'estado' => ['required', 'string', Rule::in(array_keys(Partido::ESTADOS))],
+            'observaciones' => ['nullable', 'string', 'max:1000'],
         ];
     }
 
@@ -58,6 +59,7 @@ class UpdateMarcadorRequest extends FormRequest
             'puntos_local' => 'puntos del equipo local',
             'puntos_visitante' => 'puntos del equipo visitante',
             'estado' => 'estado',
+            'observaciones' => 'observaciones',
         ];
     }
 }
