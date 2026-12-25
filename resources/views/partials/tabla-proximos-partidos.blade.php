@@ -2,29 +2,35 @@
     <table>
         <thead>
             <tr>
-                <th>Fecha</th>
+                <th>Fecha y hora</th>
                 <th class="text-right">Local</th>
                 <th class="text-center">vs</th>
                 <th>Visitante</th>
                 <th>Lugar</th>
+                <th>Estado</th>
             </tr>
         </thead>
         <tbody>
-            @forelse ($proximosPartidos as $partido)
+            @forelse ( as )
                 <tr>
                     <td>
-                        <strong>{{ $partido->fecha->format('d/m/Y') }}</strong><br>
-                        <span class="text-muted">{{ $partido->hora_corta }} hrs</span>
+                        <strong>{{ ->fecha->format('d/m/Y') }}</strong><br>
+                        <span class="text-muted">{{ ->hora_corta }} hrs</span>
                     </td>
-                    <td class="text-right">{{ $partido->equipoLocal->nombre }}</td>
+                    <td class="text-right">{{ ->equipoLocal->nombre }}</td>
                     <td class="text-center text-muted">vs</td>
-                    <td>{{ $partido->equipoVisitante->nombre }}</td>
-                    <td>{{ $partido->lugar }}</td>
+                    <td>{{ ->equipoVisitante->nombre }}</td>
+                    <td>{{ ->lugar }}</td>
+                    <td>
+                        <span class="badge badge-{{ ->estado }}">
+                            {{ ->estado_etiqueta }}
+                        </span>
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="empty-state">
-                        No hay partidos programados próximos.
+                    <td colspan="6" class="empty-state">
+                        No hay próximos partidos programados.
                     </td>
                 </tr>
             @endforelse

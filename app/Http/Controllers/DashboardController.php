@@ -13,6 +13,12 @@ class DashboardController extends Controller
         return view('dashboard', [
             'tabla' => $standings->tabla(),
             'stats' => $standings->estadisticas(),
+            'proximosPartidos' => Partido::query()
+                ->with(['equipoLocal', 'equipoVisitante'])
+                ->where('estado', 'programado')
+                ->orderBy('fecha')
+                ->orderBy('hora')
+                ->get(),
             'partidosRecientes' => Partido::query()
                 ->with(['equipoLocal', 'equipoVisitante'])
                 ->orderByDesc('fecha')
