@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreEquipoRequest;
 use App\Http\Requests\UpdateEquipoRequest;
 use App\Models\Equipo;
+use App\Models\Partido;
+use App\Services\StandingsService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -18,6 +20,24 @@ class EquipoController extends Controller
             ->get();
 
         return view('equipos.index', compact('equipos'));
+    }
+
+    public function show(Equipo $equipo, StandingsService $standings): View
+    {
+        $equipo->load('jugadores');
+        $stats = $standings->estadisticasEquipo($equipo->id);
+        $ultimosPartidos = Partido::query()
+            ->with(['equipoLocal', 'equipoVisitante'])
+            ->where(function ($query) use ($equipo) {
+                $query->where('equipo_local_id', $equipo->id)
+                    ->orWhere('equipo_visitante_id', $equipo->id);
+            })
+            ->orderByDesc('fecha')
+            ->orderByDesc('hora')
+            ->limit(10)
+            ->get();
+
+        return view('equipos.show', compact('equipo', 'stats', 'ultimosPartidos'));
     }
 
     public function create(): View

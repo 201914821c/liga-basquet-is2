@@ -26,7 +26,12 @@
                             {{ $partido->puntos_local }} - {{ $partido->puntos_visitante }}
                         </td>
                         <td>{{ $partido->equipoVisitante->nombre }}</td>
-                        <td>{{ $partido->lugar }}</td>
+                        <td>
+                            {{ $partido->lugar }}
+                            @if ($partido->observaciones)
+                                <br><span class="text-muted" title="{{ $partido->observaciones }}">Obs: {{ \Illuminate\Support\Str::limit($partido->observaciones, 40) }}</span>
+                            @endif
+                        </td>
                         <td>
                             <span class="badge badge-{{ $partido->estado }}">
                                 {{ $partido->estado_etiqueta }}
@@ -45,7 +50,7 @@
                                         <form
                                             method="POST"
                                             action="{{ route('partidos.destroy', $partido) }}"
-                                            onsubmit="return confirm('¿Eliminar este partido?');"
+                                            onsubmit="return confirm('Â¿Eliminar este partido?');"
                                         >
                                             @csrf
                                             @method('DELETE')

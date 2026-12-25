@@ -8,9 +8,9 @@
 | Lenguaje | PHP 8.2+ (plataforma fijada en 8.2.12) |
 | Base de datos local | MariaDB 10.4.32 de XAMPP, puerto 3307 |
 | Servidor local | Apache 2.4.58 + PHP 8.2.12 (XAMPP) |
-| Pruebas | PHPUnit 11.5.57 — 29 pruebas, 104 aserciones |
-| Última revisión | 30/10/2026 |
-| Commit de referencia | `4553892` |
+| Pruebas | PHPUnit 11.5.57 — 38 pruebas, 152 aserciones |
+| Última revisión | 16/12/2026 |
+| Commit de referencia | `release/1.0.0` |
 
 > Este documento describe la aplicación completa que se ejecuta en local. La copia
 > publicada en GitHub Pages es únicamente una **vista estática de solo lectura**
@@ -44,7 +44,7 @@ que ejecutar `php artisan liga:preview` y subir los cambios de `docs/`.
 | Roles | `admin`, `arbitro` y `usuario`, con permisos distintos. |
 | Equipos | Alta, edición, listado y eliminación. |
 | Jugadores | Alta, edición, listado, eliminación y filtro por equipo. |
-| Partidos | Programación, listado, filtro por estado y eliminación. |
+| Partidos | Programación, listado, filtro por estado y eliminación; observaciones/incidencias opcionales. |
 | Resultados | Carga de marcador y cambio de estado del partido. |
 | Estadísticas | Tabla de posiciones con criterio FIBA y totales generales. |
 | Vista pública | Exportación HTML de solo lectura para GitHub Pages. |
@@ -124,7 +124,7 @@ Vista Blade (resources/views) → HTML + CSS
 
 | Capa | Responsabilidad |
 |---|---|
-| `routes/web.php` | Define las 25 rutas y aplica middleware de autenticación y permisos. |
+| `routes/web.php` | Define las 27 rutas y aplica middleware de autenticación y permisos. |
 | Controladores | Orquestan la petición, consultan modelos y devuelven vistas o redirecciones. |
 | Form Requests | Validan datos y centralizan los mensajes de error. |
 | `StandingsService` | Calcula la tabla de posiciones y las estadísticas generales. |
@@ -244,6 +244,7 @@ Restricciones adicionales:
 | `puntos_local` | int unsigned | por defecto 0 |
 | `puntos_visitante` | int unsigned | por defecto 0 |
 | `estado` | enum | `programado`, `en_juego`, `finalizado`, `cancelado`; por defecto `programado` |
+| `observaciones` | text | nullable, opcional (máx. 1000 en validación) |
 | `created_at`, `updated_at` | timestamp | — |
 
 Índices: `estado` y `fecha`.
@@ -285,7 +286,7 @@ Esta regla está definida en la migración con `cascadeOnDelete()`.
 
 ## 7. Rutas y endpoints
 
-Total: **25 rutas**. Todas usan el grupo de middleware `web`.
+Total: **27 rutas**. Todas usan el grupo de middleware `web`.
 
 ### 7.1 Acceso público e invitados
 
@@ -805,10 +806,12 @@ MySQL ni la base `liga_basquet`.
 | Archivo | Pruebas | Qué verifica |
 |---|---|---|
 | `AuthTest` | 5 | Invitados, login válido/inválido, registro y logout. |
-| `EquipoTest` | 5 | Alta, nombre único, edición, eliminación y acceso de invitados. |
-| `JugadorTest` | 4 | Alta, dorsal único por equipo, mismo dorsal en otro equipo y filtro. |
-| `PartidoTest` | 4 | Programación, equipos distintos, marcador y empate inválido. |
+| `EquipoTest` | 6 | Alta, nombre único, edición, eliminación, ficha/estadísticas y acceso de invitados. |
+| `JugadorTest` | 5 | Alta, dorsal único por equipo, mismo dorsal en otro equipo, filtro y ficha. |
+| `PartidoTest` | 7 | Programación, equipos distintos, marcador, empate inválido, filtros y observaciones. |
 | `StandingsTest` | 2 | Cálculo FIBA y estadísticas generales. |
+| `DashboardTest` | 2 | Próximos partidos ordenados y mensaje vacío. |
+| `ProximosPartidosTest` | 2 | Próximos partidos con detalles y mensaje vacío. |
 | `AuthorizationTest` | 5 | Permisos de `usuario`, `arbitro` y `admin`. |
 | `PreviewCommandTest` | 2 | Generación de `docs/` sin formularios ni rutas internas. |
 | `ExampleTest` | 2 | Redirección de la raíz y prueba unitaria básica. |

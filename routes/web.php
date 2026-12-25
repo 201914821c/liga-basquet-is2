@@ -36,12 +36,15 @@ Route::middleware('auth')->group(function () {
     // Solo el administrador: gestión completa.
     Route::middleware('can:gestionar')->group(function () {
         Route::resource('equipos', EquipoController::class)
-            ->except('show')
             ->parameters(['equipos' => 'equipo']);
 
+        Route::get('/jugadores/{jugador}', [JugadorController::class, 'show'])->name('jugadores.show');
+
         Route::resource('jugadores', JugadorController::class)
-            ->except('show')
+            ->except(['index', 'show'])
             ->parameters(['jugadores' => 'jugador']);
+
+        Route::get('/jugadores', [JugadorController::class, 'index'])->name('jugadores.index');
 
         Route::resource('partidos', PartidoController::class)
             ->only(['create', 'store', 'destroy'])

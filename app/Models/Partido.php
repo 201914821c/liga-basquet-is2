@@ -29,6 +29,7 @@ class Partido extends Model
         'puntos_local',
         'puntos_visitante',
         'estado',
+        'observaciones',
     ];
 
     protected function casts(): array

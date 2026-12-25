@@ -20,14 +20,26 @@ class PartidoController extends Controller
             $estado = null;
         }
 
+        $equipoId = $request->integer('equipo_id') ?: null;
+        $fechaDesde = $request->query('fecha_desde') ?: null;
+        $fechaHasta = $request->query('fecha_hasta') ?: null;
+
         $partidos = Partido::query()
             ->with(['equipoLocal', 'equipoVisitante'])
             ->deEstado($estado)
+            ->when($equipoId, fn ($query) => $query->where(function ($q) use ($equipoId) {
+                $q->where('equipo_local_id', $equipoId)
+                    ->orWhere('equipo_visitante_id', $equipoId);
+            }))
+            ->when($fechaDesde, fn ($query) => $query->whereDate('fecha', '>=', $fechaDesde))
+            ->when($fechaHasta, fn ($query) => $query->whereDate('fecha', '<=', $fechaHasta))
             ->orderByDesc('fecha')
             ->orderByDesc('hora')
             ->get();
 
-        return view('partidos.index', compact('partidos', 'estado'));
+        $equipos = Equipo::orderBy('nombre')->get();
+
+        return view('partidos.index', compact('partidos', 'estado', 'equipos', 'equipoId', 'fechaDesde', 'fechaHasta'));
     }
 
     public function create(): View|RedirectResponse

@@ -23,7 +23,7 @@
                 <tbody>
                     @forelse ($equipos as $equipo)
                         <tr>
-                            <td><strong>{{ $equipo->nombre }}</strong></td>
+                            <td><strong><a href="{{ route('equipos.show', $equipo) }}">{{ $equipo->nombre }}</a></strong></td>
                             <td>{{ $equipo->ciudad }}</td>
                             <td>{{ $equipo->entrenador ?: '—' }}</td>
                             <td class="text-center">

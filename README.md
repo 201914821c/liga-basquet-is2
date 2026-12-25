@@ -183,10 +183,11 @@ SQLite no requiere instalar nada más; el archivo se crea en `database/database.
 ## Funcionalidades
 
 - **Autenticación**: login, registro y logout con sesiones de Laravel, contraseñas hasheadas (bcrypt) y límite de intentos.
-- **Equipos**: CRUD completo con nombre único, ciudad y entrenador.
-- **Jugadores**: CRUD por equipo, dorsal único dentro del equipo, posición, edad y altura; filtro por equipo.
-- **Partidos**: programación, filtros por estado y carga de marcador/estado (`programado`, `en_juego`, `finalizado`, `cancelado`).
+- **Equipos**: CRUD completo con nombre único, ciudad y entrenador; ficha de equipo con estadísticas (PJ, PG, PP, PF, PC, DIF, puntos) e historial.
+- **Jugadores**: CRUD por equipo, dorsal único dentro del equipo, posición, edad y altura; filtro por equipo; ficha/detalle del jugador.
+- **Partidos**: programación, filtros por estado, equipo y rango de fechas; carga de marcador/estado (`programado`, `en_juego`, `finalizado`, `cancelado`); observaciones/incidencias.
 - **Estadísticas**: tabla de posiciones (PJ, PG, PP, PF, PC, DIF, Pts) con 2 puntos por victoria y 1 por derrota; promedio de puntos y totales.
+- **Dashboard**: próximos partidos programados (ordenados por fecha/hora) y últimos partidos.
 - **Vista previa pública**: exportación estática de solo lectura para GitHub Pages.
 
 ---
@@ -240,9 +241,9 @@ public/css/style.css        Diseño (naranja / oscuro)
 | GET/POST | `/register` | Registro |
 | POST | `/logout` | Cerrar sesión |
 | GET | `/dashboard` | Estadísticas y tabla |
-| resource | `/equipos` | CRUD de equipos |
-| resource | `/jugadores` | CRUD de jugadores (filtro `?equipo_id=`) |
-| resource | `/partidos` | Listado, alta y baja (filtro `?estado=`) |
+| resource | `/equipos` | CRUD de equipos y ficha `/equipos/{equipo}` |
+| resource | `/jugadores` | CRUD de jugadores, ficha `/jugadores/{jugador}` (filtro `?equipo_id=`) |
+| resource | `/partidos` | Listado, alta y baja (filtros `?estado=`, `?equipo_id=`, `?fecha_desde=`, `?fecha_hasta=`) |
 | GET/PATCH | `/partidos/{partido}/marcador` | Ver y cargar resultado |
 
 ---
@@ -253,9 +254,10 @@ public/css/style.css        Diseño (naranja / oscuro)
 php artisan test
 ```
 
-Resultado actual: **29 pruebas, 104 aserciones**. Cubren autenticación, autorización por
-roles, CRUD de equipos y jugadores, reglas del marcador, cálculo de posiciones y la
-generación de la vista previa estática.
+Resultado actual: **38 pruebas, 152 aserciones**. Cubren autenticación, autorización por
+roles, CRUD de equipos y jugadores, fichas de equipo/jugador, filtros y observaciones de
+partidos, próximos partidos, reglas del marcador, cálculo de posiciones y la generación
+de la vista previa estática.
 
 ---
 
