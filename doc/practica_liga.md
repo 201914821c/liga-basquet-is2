@@ -44,7 +44,7 @@ que ejecutar `php artisan liga:preview` y subir los cambios de `docs/`.
 | Roles | `admin`, `arbitro` y `usuario`, con permisos distintos. |
 | Equipos | Alta, edición, listado y eliminación. |
 | Jugadores | Alta, edición, listado, eliminación y filtro por equipo. |
-| Partidos | Programación, listado, filtro por estado y eliminación. |
+| Partidos | Programación, listado, filtro por estado y eliminación; observaciones/incidencias opcionales. |
 | Resultados | Carga de marcador y cambio de estado del partido. |
 | Estadísticas | Tabla de posiciones con criterio FIBA y totales generales. |
 | Vista pública | Exportación HTML de solo lectura para GitHub Pages. |
@@ -244,6 +244,7 @@ Restricciones adicionales:
 | `puntos_local` | int unsigned | por defecto 0 |
 | `puntos_visitante` | int unsigned | por defecto 0 |
 | `estado` | enum | `programado`, `en_juego`, `finalizado`, `cancelado`; por defecto `programado` |
+| `observaciones` | text | nullable, opcional (máx. 1000 en validación) |
 | `created_at`, `updated_at` | timestamp | — |
 
 Índices: `estado` y `fecha`.

@@ -74,6 +74,18 @@
                 </select>
             </div>
 
+            <div class="form-group">
+                <label for="observaciones">Observaciones / incidencias</label>
+                <textarea
+                    id="observaciones"
+                    name="observaciones"
+                    class="form-control"
+                    rows="3"
+                    maxlength="1000"
+                    placeholder="Ej: Incidencias, MVP, notas del árbitro."
+                >{{ old('observaciones', $partido->observaciones) }}</textarea>
+            </div>
+
             <p class="card-subtitle">
                 Recuerda: un partido <strong>finalizado</strong> no puede terminar empatado.
             </p>

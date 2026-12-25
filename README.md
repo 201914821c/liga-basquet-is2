@@ -183,10 +183,11 @@ SQLite no requiere instalar nada más; el archivo se crea en `database/database.
 ## Funcionalidades
 
 - **Autenticación**: login, registro y logout con sesiones de Laravel, contraseñas hasheadas (bcrypt) y límite de intentos.
-- **Equipos**: CRUD completo con nombre único, ciudad y entrenador.
-- **Jugadores**: CRUD por equipo, dorsal único dentro del equipo, posición, edad y altura; filtro por equipo.
-- **Partidos**: programación, filtros por estado y carga de marcador/estado (`programado`, `en_juego`, `finalizado`, `cancelado`).
+- **Equipos**: CRUD completo con nombre único, ciudad y entrenador; ficha de equipo con estadísticas (PJ, PG, PP, PF, PC, DIF, puntos) e historial.
+- **Jugadores**: CRUD por equipo, dorsal único dentro del equipo, posición, edad y altura; filtro por equipo; ficha/detalle del jugador.
+- **Partidos**: programación, filtros por estado, equipo y rango de fechas; carga de marcador/estado (`programado`, `en_juego`, `finalizado`, `cancelado`); observaciones/incidencias.
 - **Estadísticas**: tabla de posiciones (PJ, PG, PP, PF, PC, DIF, Pts) con 2 puntos por victoria y 1 por derrota; promedio de puntos y totales.
+- **Dashboard**: próximos partidos programados (ordenados por fecha/hora) y últimos partidos.
 - **Vista previa pública**: exportación estática de solo lectura para GitHub Pages.
 
 ---

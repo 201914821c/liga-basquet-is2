@@ -77,6 +77,18 @@
                 >
             </div>
 
+            <div class="form-group">
+                <label for="observaciones">Observaciones / incidencias</label>
+                <textarea
+                    id="observaciones"
+                    name="observaciones"
+                    class="form-control"
+                    rows="3"
+                    maxlength="1000"
+                    placeholder="Ej: Partido suspendido por lluvia, lesión, etc."
+                >{{ old('observaciones') }}</textarea>
+            </div>
+
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Programar Partido</button>
                 <a href="{{ route('partidos.index') }}" class="btn btn-secondary">Cancelar</a>

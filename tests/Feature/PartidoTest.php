@@ -169,4 +169,36 @@ class PartidoTest extends TestCase
         $response->assertSee('Limpiar');
         $response->assertSee('Coliseo Central');
     }
+
+    public function test_observaciones_can_be_saved_on_partido(): void
+    {
+        [$local, $visitante] = $this->equipos();
+
+        $partido = Partido::create([
+            'equipo_local_id' => $local->id,
+            'equipo_visitante_id' => $visitante->id,
+            'fecha' => '2026-11-05',
+            'hora' => '18:30',
+            'lugar' => 'Coliseo Municipal Central',
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->patch(route('partidos.updateScore', $partido), [
+                'puntos_local' => 90,
+                'puntos_visitante' => 80,
+                'estado' => 'finalizado',
+                'observaciones' => 'Partido con gran defensa en el ultimo cuarto.',
+            ])
+            ->assertRedirect(route('partidos.index'));
+
+        $this->assertDatabaseHas('partidos', [
+            'id' => $partido->id,
+            'observaciones' => 'Partido con gran defensa en el ultimo cuarto.',
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('partidos.index'))
+            ->assertOk()
+            ->assertSee('Obs:');
+    }
 }
