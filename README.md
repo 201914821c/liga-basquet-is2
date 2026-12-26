@@ -4,6 +4,12 @@ Sistema de gestión de una liga de básquetbol: autenticación, equipos, jugador
 
 Este proyecto fue migrado desde una implementación PHP nativa (MVC + PDO) a **Laravel 12**, conservando el diseño visual y todas las funcionalidades originales.
 
+## Integrantes
+
+- 201914821c (GitHub: [201914821c](https://github.com/201914821c))
+- Erik Coa - 202312966b (GitHub colaborador)
+- Yk Isumi (GitHub colaborador)
+
 **Vista previa pública (solo lectura):** <https://thefatrat12321-sys.github.io/Liga-de-basquetbol/>
 
 > La vista previa es una copia estática generada desde la base de datos. Para iniciar sesión y modificar datos hay que ejecutar la aplicación en local con **XAMPP + MySQL** (ver [`deploy/xampp/LEEME.md`](deploy/xampp/LEEME.md)).
